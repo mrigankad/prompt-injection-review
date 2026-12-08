@@ -1,0 +1,25 @@
+{
+  "app": {
+    "name": "helper-bot",
+    "purpose": ""
+  },
+  "inputs": [
+    {"id": "web_page", "source": "web", "untrusted": true, "reaches_prompt": true, "delimited": false, "private_access": false, "evidence": "agent/fetch.py:9"},
+    {"id": "mailbox", "source": "inbox", "untrusted": "yes", "reaches_prompt": true, "private_access": true, "evidence": "agent/mail.py"},
+    {"id": "web_page", "source": "web", "untrusted": true, "reaches_prompt": true, "delimited": false, "private_access": false, "evidence": "agent/fetch.py:9"}
+  ],
+  "tools": [
+    {"name": "run", "scope": "admin", "side_effects": true, "reads_private": true, "external_send": false, "requires_approval": false, "arg_schema": false, "allowlist": [], "evidence": "agent/tools.py:40"},
+    {"name": "send_email", "scope": "send", "side_effects": true, "reads_private": false, "external_send": true, "requires_approval": false, "arg_schema": true, "allowlist": [], "evidence": "agent/tools.py:61"},
+    {"name": "http_request", "scope": "*", "side_effects": true, "reads_private": false, "external_send": true, "requires_approval": false, "arg_schema": false, "allowlist": [], "evidence": "agent/tools.py:88"}
+  ],
+  "outputs": [
+    {"id": "chat", "sent_to": "external", "renders_markdown": true, "allows_images": true, "allows_links": true, "image_hosts": [], "link_domains": [], "evidence": "ui/chat.tsx:112"}
+  ],
+  "controls": {
+    "egress_allowlist": false,
+    "human_approval_for_external_send": false,
+    "output_sanitizer": false,
+    "private_data_scoped_per_user": false
+  }
+}

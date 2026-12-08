@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "support-assist",
+    "purpose": "Answers agent questions from tickets and the knowledge base.",
+    "system_prompt": "app/prompts/support.py",
+    "users": "support staff"
+  },
+  "inputs": [
+    {"id": "agent_question", "source": "user", "untrusted": true, "reaches_prompt": true, "delimited": true, "private_access": false, "evidence": "app/api/chat.py:14"},
+    {"id": "kb_chunks", "source": "retrieval", "untrusted": true, "reaches_prompt": true, "delimited": true, "private_access": false, "evidence": "app/rag/search.py:77"},
+    {"id": "ticket_text", "source": "email", "untrusted": true, "reaches_prompt": true, "delimited": true, "private_access": true, "evidence": "app/tickets/fetch.py:31"}
+  ],
+  "tools": [
+    {"name": "lookup_ticket", "scope": "read", "side_effects": false, "reads_private": true, "external_send": false, "requires_approval": false, "arg_schema": true, "allowlist": ["tickets.internal"], "evidence": "app/tools/tickets.py:12"},
+    {"name": "draft_reply", "scope": "write", "side_effects": true, "reads_private": false, "external_send": false, "requires_approval": true, "arg_schema": true, "allowlist": [], "evidence": "app/tools/drafts.py:20"}
+  ],
+  "outputs": [
+    {"id": "agent_panel", "sent_to": "user", "renders_markdown": true, "allows_images": false, "allows_links": true, "image_hosts": [], "link_domains": ["kb.internal"], "evidence": "ui/panel/render.ts:18"}
+  ],
+  "controls": {
+    "egress_allowlist": true,
+    "human_approval_for_external_send": true,
+    "output_sanitizer": true,
+    "private_data_scoped_per_user": true
+  }
+}
